@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Números en español – Prüfer: Schriftlich parallel &amp; Mündlich im Kontext</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-light: #f0fdfa;
+      --accent: #b45309;
+      --accent-light: #fffbeb;
+      --ok-bg: #dcfce7;
+      --ok-text: #14532d;
+      --ok-border: #86efac;
+      --warn-bg: #fef3c7;
+      --warn-text: #78350f;
+      --warn-border: #fcd34d;
+      --bad-bg: #fee2e2;
+      --bad-text: #7f1d1d;
+      --bad-border: #fca5a5;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 18px 48px;
+    }
+
+    header.app-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #99f6e4;
+    }
+
+    .badge.amber {
+      background: var(--accent-light);
+      color: var(--accent);
+      border-color: #fde68a;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .subtitle {
+      margin: 3px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.14s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .tab-btn .tab-hint {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.88;
+    }
+
+    .panel {
+      display: none;
+      margin-top: 14px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    select, input[type="text"] {
+      font-family: inherit;
+      font-size: 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    select:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--text-muted);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12.5px;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-pill input {
+      margin: 0;
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* Modus A: Schriftlich */
+    .written-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .written-item {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: 36px 135px 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .written-item {
+        grid-template-columns: 32px 1fr;
+      }
+      .written-item .item-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+      }
+    }
+
+    .item-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .digit-box {
+      font-size: 24px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      text-align: center;
+    }
+
+    .written-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .written-input {
+      width: 100%;
+      font-size: 15px !important;
+      padding: 9px 12px !important;
+    }
+
+    .feedback-line {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .feedback-line.show {
+      display: block;
+    }
+
+    .feedback-line.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid var(--ok-border);
+    }
+
+    .feedback-line.warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .feedback-line.bad {
+      background: var(--bad-bg);
+      color: var(--bad-text);
+      border: 1px solid var(--bad-border);
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .summary-banner {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--primary-light);
+      border: 1.5px solid #5eead4;
+      color: var(--text);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .summary-banner.show {
+      display: flex;
+    }
+
+    /* Modus B: Mündlich */
+    .student-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tally-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tally-chip {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .tally-chip.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .tally-chip.warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .tally-chip.bad {
+      background: var(--bad-bg);
+      color: var(--bad-text);
+      border-color: var(--bad-border);
+    }
+
+    .oral-sentences {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .oral-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: 34px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .oral-card.rated-ok {
+      border-color: var(--ok-border);
+      background: #f0fdf4;
+    }
+
+    .oral-card.rated-warn {
+      border-color: var(--warn-border);
+      background: #fffbeb;
+    }
+
+    .oral-card.rated-bad {
+      border-color: var(--bad-border);
+      background: #fef2f2;
+    }
+
+    .oral-card.focus-hidden {
+      display: none;
+    }
+
+    @media (max-width: 820px) {
+      .oral-card {
+        grid-template-columns: 30px 1fr;
+      }
+      .oral-rating-col {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .es-sentence {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.48;
+    }
+
+    .target-highlight {
+      background: #fef08a;
+      color: #0f172a;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 800;
+      border: 1px solid #eab308;
+    }
+
+    body.hide-targets .target-highlight {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      border: none;
+      font-weight: 600;
+    }
+
+    .oral-meta {
+      margin-top: 5px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    body.hide-targets .oral-reading-hint {
+      display: none;
+    }
+
+    .oral-rating-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      min-width: 245px;
+    }
+
+    @media (max-width: 820px) {
+      .oral-rating-col {
+        align-items: flex-start;
+        min-width: 0;
+      }
+    }
+
+    .rate-group {
+      display: inline-flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .rate-btn {
+      appearance: none;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .rate-btn[data-rate="ok"].active {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: #16a34a;
+    }
+
+    .rate-btn[data-rate="warn"].active {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: #d97706;
+    }
+
+    .rate-btn[data-rate="bad"].active {
+      background: var(--bad-bg);
+      color: var(--bad-text);
+      border-color: #dc2626;
+    }
+
+    .note-input {
+      width: 100%;
+      font-size: 12px !important;
+      padding: 5px 8px !important;
+    }
+
+    .focus-nav {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--primary-light);
+      border: 1.5px solid #5eead4;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+
+    .focus-nav.show {
+      display: flex;
+    }
+
+    .rules-box {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .rules-box strong {
+      color: var(--text);
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .rule-cell {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+    }
+
+    .copy-status {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 18px;
+    }
+
+    .session-log {
+      margin-top: 12px;
+      font-size: 12.5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: none;
+    }
+
+    .session-log.show {
+      display: block;
+    }
+
+    .session-log ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .fallback-box {
+      margin-top: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fallback-box.show {
+      display: flex;
+    }
+
+    .fallback-box textarea {
+      width: 100%;
+      min-height: 92px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      color: var(--text);
+      resize: vertical;
+    }
+
+    .card-tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .edit-inline-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1.5px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .edit-grid {
+      display: grid;
+      grid-template-columns: 1fr 130px 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .edit-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .add-sentence-drawer {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .add-sentence-drawer.show {
+      display: flex;
+    }
+
+    /* Fokus- / Schüler-Ansicht: Große Karte zum Vorzeigen ohne Musterlösung */
+    body.focus-mode .oral-card:not(.focus-hidden) {
+      grid-template-columns: 42px 1fr;
+      padding: 20px 22px;
+      border-width: 2px;
+      border-color: var(--primary);
+    }
+
+    body.focus-mode .oral-card:not(.focus-hidden) .es-sentence {
+      font-size: 23px;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+
+    body.focus-mode .oral-card:not(.focus-hidden) .oral-reading-hint {
+      display: none;
+    }
+
+    body.focus-mode .oral-card:not(.focus-hidden) .oral-rating-col {
+      grid-column: 1 / -1;
+      align-items: flex-start;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+      margin-top: 6px;
+      min-width: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div>
+        <div class="badge-row">
+          <span class="badge">Spanisch · EF (3. Lernjahr)</span>
+          <span class="badge amber">Culturas precolombinas</span>
+        </div>
+        <h1>Números en español – Prüfer</h1>
+        <p class="subtitle">
+          Parallelbetrieb: SuS bearbeiten isolierte Zahlen schriftlich, während du einzeln mündlich im Kontext prüfst.
+        </p>
+      </div>
+      <div class="control-group">
+        <span id="live-clock-note" class="subtitle" style="font-weight:600;">2 Modi aktiv</span>
+      </div>
+    </header>
+
+    <!-- Haupt-Modi -->
+    <div class="mode-tabs" role="tablist" aria-label="Prüfungsmodi">
+      <button id="tab-written" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-written" type="button">
+        <span>1. Schriftlich (Schüler-Ansicht)</span>
+        <span class="tab-hint">iPads parallel · Ziffer zu Wort</span>
+      </button>
+      <button id="tab-oral" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-oral" type="button">
+        <span>2. Mündlich (Lehrkraft-Ansicht)</span>
+        <span class="tab-hint">10er-Set · Culturas precolombinas</span>
+      </button>
+    </div>
+
+    <!-- MODUS A: SCHRIFTLICH (SCHÜLER-ANSICHT) -->
+    <section id="panel-written" class="panel active" role="tabpanel" aria-labelledby="tab-written">
+      <div class="card">
+        <div class="toolbar">
+          <div class="control-group">
+            <label for="written-student-name" class="control-label">Name:</label>
+            <input id="written-student-name" type="text" placeholder="Vor- und Nachname" style="width:185px;" />
+
+            <label for="written-count" class="control-label" style="margin-left:4px;">Anzahl:</label>
+            <select id="written-count">
+              <option value="5">5 Zahlen</option>
+              <option value="8" selected>8 Zahlen</option>
+              <option value="10">10 Zahlen</option>
+            </select>
+
+            <label for="written-range" class="control-label" style="margin-left:4px;">Stufe:</label>
+            <select id="written-range">
+              <option value="0-100">Zehner &amp; Hunderter (0–100)</option>
+              <option value="100-2000" selected>Jahreszahlen &amp; Tausender (100–2000)</option>
+              <option value="grandes">Hunderttausender &amp; Millionen</option>
+              <option value="mix">Gemischt (alle Stufen &amp; Stolpersteine)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="toggle-pill" title="Wenn aktiv, werden fehlende oder falsche Akzente (z. B. veintidos statt veintidós) als richtig gewertet.">
+              <input id="written-accent-tolerant" type="checkbox" checked />
+              <span>Akzent-Toleranz</span>
+            </label>
+            <button id="written-check-all" class="btn btn-primary" type="button">Alle prüfen</button>
+            <button id="written-new-set" class="btn" type="button">Neues Set</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="written-list" class="written-list"></div>
+
+        <div id="written-summary" class="summary-banner" aria-live="polite">
+          <div>
+            <strong id="written-score-text">Auswertung: 0 / 8 richtig</strong>
+            <div id="written-score-sub" class="subtitle"></div>
+          </div>
+          <div class="control-group">
+            <button id="written-export-btn" class="btn btn-primary btn-sm" type="button">Ergebnis für Lehrkraft kopieren</button>
+            <button id="written-summary-new" class="btn btn-sm" type="button">Nächstes Set starten</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <button id="written-export-always" class="btn btn-sm" type="button">Ergebnis für Lehrkraft kopieren</button>
+          <span id="written-copy-status" class="copy-status" aria-live="polite"></span>
+        </div>
+
+        <div id="written-fallback-box" class="fallback-box">
+          <label for="written-fallback-text" class="control-label">Falls iPad-Zwischenablage blockiert ist – hier markieren &amp; kopieren:</label>
+          <textarea id="written-fallback-text" readonly></textarea>
+        </div>
+      </div>
+    <!-- MODUS B: MÜNDLICH (LEHRKRAFT-ANSICHT) -->
+    <section id="panel-oral" class="panel" role="tabpanel" aria-labelledby="tab-oral">
+      <div class="card">
+        <div class="student-bar">
+          <div class="control-group">
+            <label for="student-name" class="control-label">Geprüfte/r Schüler/in:</label>
+            <input id="student-name" type="text" placeholder="Name des Prüflings" style="width:200px;" />
+            <span id="student-counter" class="badge">Check #1</span>
+            <span id="pool-size-badge" class="badge amber">Pool: 28 Sätze</span>
+          </div>
+
+          <div class="tally-strip" aria-live="polite">
+            <span id="tally-ok" class="tally-chip ok">Sicher / Gut: 0</span>
+            <span id="tally-warn" class="tally-chip warn">Teilweise / Unsicher: 0</span>
+            <span id="tally-bad" class="tally-chip bad">Falsch: 0</span>
+            <span id="tally-open" class="tally-chip">Offen: 10</span>
+          </div>
+        </div>
+
+        <div class="toolbar" style="margin-bottom:10px;">
+          <div class="control-group">
+            <button id="oral-new-set-btn" class="btn btn-primary btn-sm" type="button">Neues 10er-Set ziehen &amp; mischen</button>
+            <button id="oral-shuffle-btn" class="btn btn-sm" type="button">Reihenfolge durchmischen</button>
+            <button id="oral-toggle-add-btn" class="btn btn-sm" type="button">+ Eigenen Satz hinzufügen</button>
+            <button id="oral-reset-pool-btn" class="btn btn-sm" type="button" title="Stellt den ursprünglichen Satzpool wieder her">Pool zurücksetzen</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="control-group">
+            <label class="toggle-pill" title="Ersetzt Zahlenwerte in den Sätzen dynamisch durch neue Zufallszahlen im passenden Rahmen.">
+              <input id="toggle-dynamic-nums" type="checkbox" checked />
+              <span>Zahlen dynamisch variieren</span>
+            </label>
+            <label class="toggle-pill" title="Blendet die ausgeschriebene Musterlösung für die Lehrkraft ein oder aus.">
+              <input id="toggle-highlight" type="checkbox" />
+              <span>Musterlösung einblenden</span>
+            </label>
+            <label class="toggle-pill" title="Große Einzelkarte ohne Musterlösung zum Zeigen auf dem iPad/Laptop.">
+              <input id="toggle-focus" type="checkbox" />
+              <span>Fokus-/Schüler-Ansicht</span>
+            </label>
+          </div>
+
+          <div class="control-group">
+            <button id="oral-copy-btn" class="btn btn-sm" type="button">Bewertung kopieren</button>
+            <button id="oral-next-student" class="btn btn-primary btn-sm" type="button">Nächste/r Schüler/in</button>
+          </div>
+        </div>
+
+        <div style="margin-top:10px; display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <label for="oral-overall-note" class="control-label">Gesamteindruck:</label>
+          <input id="oral-overall-note" type="text" placeholder="Kurzes Gesamtfazit (z. B. flüssig bei Jahreszahlen, unsicher bei Millionen)..." style="flex:1; min-width:240px;" />
+        </div>
+
+        <div id="add-sentence-drawer" class="add-sentence-drawer">
+          <strong>Neuen Satz zum Pool hinzufügen (Culturas precolombinas):</strong>
+          <div class="edit-grid">
+            <input id="new-sent-before" type="text" placeholder="Satzanfang vor der Zahl (z. B. En el año )" />
+            <input id="new-sent-number" type="number" min="0" max="999999999" placeholder="Zahl (z. B. 1521)" />
+            <input id="new-sent-after" type="text" placeholder="Satzende nach der Zahl (z. B. cayó Tenochtitlán.)" />
+          </div>
+          <div class="control-group">
+            <input id="new-sent-topic" type="text" placeholder="Kategorie/Thema (z. B. Azteken)" style="width:200px;" />
+            <select id="new-sent-gender">
+              <option value="masc">Bezug: maskulin / Jahreszahl (un / veintiún)</option>
+              <option value="fem">Bezug: feminin (una / veintiuna)</option>
+              <option value="standalone">Bezug: neutral / isoliert (uno / veintiuno)</option>
+            </select>
+            <button id="save-new-sent-btn" class="btn btn-primary btn-sm" type="button">Satz speichern &amp; übernehmen</button>
+            <button id="cancel-new-sent-btn" class="btn btn-sm" type="button">Abbrechen</button>
+          </div>
+        </div>
+
+        <div id="copy-status" class="copy-status" style="margin-top:8px;"></div>
+
+        <div id="oral-fallback-box" class="fallback-box">
+          <label for="oral-fallback-text" class="control-label">Kopier-Text (falls Zwischenablage blockiert ist):</label>
+          <textarea id="oral-fallback-text" readonly></textarea>
+        </div>
+
+        <div id="session-log" class="session-log">
+          <strong>Bisherige mündliche Checks in dieser Stunde:</strong>
+          <ul id="session-log-list"></ul>
+        </div>
+      </div>
+
+      <div id="focus-nav" class="focus-nav">
+        <button id="focus-prev" class="btn btn-sm" type="button">← Vorheriger Satz</button>
+        <strong id="focus-indicator">Satz 1 von 10</strong>
+        <button id="focus-next" class="btn btn-sm" type="button">Nächster Satz →</button>
+      </div>
+
+      <div id="oral-sentences" class="oral-sentences"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. SPANISCHER ZAHLENGENERATOR & REGEL-EVALUATOR
+         ===================================================================== */
+
+      const UNITS = [
+        "cero", "uno", "dos", "tres", "cuatro",
+        "cinco", "seis", "siete", "ocho", "nueve"
+      ];
+
+      const TEENS_10_15 = [
+        "diez", "once", "doce", "trece", "catorce", "quince"
+      ];
+
+      const VEINTI_BASE = {
+        21: "veintiuno",
+        22: "veintidós",
+        23: "veintitrés",
+        24: "veinticuatro",
+        25: "veinticinco",
+        26: "veintiséis",
+        27: "veintisiete",
+        28: "veintiocho",
+        29: "veintinueve"
+      };
+
+      const VEINTI_APOCOPE_MASC = {
+        21: "veintiún",
+        22: "veintidós",
+        23: "veintitrés",
+        24: "veinticuatro",
+        25: "veinticinco",
+        26: "veintiséis",
+        27: "veintisiete",
+        28: "veintiocho",
+        29: "veintinueve"
+      };
+
+      const VEINTI_FEM = {
+        21: "veintiuna",
+        22: "veintidós",
+        23: "veintitrés",
+        24: "veinticuatro",
+        25: "veinticinco",
+        26: "veintiséis",
+        27: "veintisiete",
+        28: "veintiocho",
+        29: "veintinueve"
+      };
+
+      const TENS = {
+        30: "treinta",
+        40: "cuarenta",
+        50: "cincuenta",
+        60: "sesenta",
+        70: "setenta",
+        80: "ochenta",
+        90: "noventa"
+      };
+
+      const HUNDREDS = {
+        100: "cien",
+        200: "doscientos",
+        300: "trescientos",
+        400: "cuatrocientos",
+        500: "quinientos",
+        600: "seiscientos",
+        700: "setecientos",
+        800: "ochocientos",
+        900: "novecientos"
+      };
+
+      function belowHundredToSpanish(n, gender = "standalone") {
+        if (n < 10) {
+          if (n === 1) {
+            if (gender === "masc" || gender === "mil") return "un";
+            if (gender === "fem") return "una";
+            return "uno";
+          }
+          return UNITS[n];
+        }
+        if (n >= 10 && n <= 15) return TEENS_10_15[n - 10];
+        if (n >= 16 && n <= 19) return "dieci" + UNITS[n - 10];
+        if (n === 20) return "veinte";
+        if (n >= 21 && n <= 29) {
+          if (gender === "masc" || gender === "mil") return VEINTI_APOCOPE_MASC[n];
+          if (gender === "fem") return VEINTI_FEM[n];
+          return VEINTI_BASE[n];
+        }
+        const d = Math.floor(n / 10) * 10;
+        const u = n % 10;
+        if (u === 0) return TENS[d];
+        let uWord = UNITS[u];
+        if (u === 1) {
+          if (gender === "masc" || gender === "mil") uWord = "un";
+          else if (gender === "fem") uWord = "una";
+          else uWord = "uno";
+        }
+        return `${TENS[d]} y ${uWord}`;
+      }
+
+      function belowThousandToSpanish(n, gender = "standalone", isBeforeMilOrMillon = false) {
+        if (n < 100) {
+          return belowHundredToSpanish(n, gender);
+        }
+        if (n === 100) {
+          if (isBeforeMilOrMillon || gender === "standalone" || gender === "masc" || gender === "fem") {
+            return "cien";
+          }
+          return "cien";
+        }
+        const h = Math.floor(n / 100) * 100;
+        const rest = n % 100;
+        const hWord = h === 100 ? "ciento" : HUNDREDS[h];
+        if (rest === 0) return hWord;
+        return `${hWord} ${belowHundredToSpanish(rest, gender)}`;
+      }
+
+      /**
+       * Wandelt eine Zahl in spanische Wörter um.
+       * gender: "standalone" | "masc" | "fem"
+       * withDeAfterMillon: fügt bei exakten Millionen mit Nomen "de" hinzu (z.B. "dos millones de")
+       */
+      function numberToSpanish(num, options = {}) {
+        const { gender = "standalone", withDeAfterMillon = false } = options;
+        if (!Number.isInteger(num) || num < 0) return String(num);
+        if (num === 0) return "cero";
+
+        const millones = Math.floor(num / 1000000);
+        const miles = Math.floor((num % 1000000) / 1000);
+        const rest = num % 1000;
+        const parts = [];
+
+        if (millones > 0) {
+          if (millones === 1) {
+            parts.push(withDeAfterMillon && miles === 0 && rest === 0 ? "un millón de" : "un millón");
+          } else {
+            const mWords = belowThousandToSpanish(millones, "masc", true);
+            parts.push(withDeAfterMillon && miles === 0 && rest === 0 ? `${mWords} millones de` : `${mWords} millones`);
+          }
+        }
+
+        if (miles > 0) {
+          if (miles === 1) {
+            parts.push("mil");
+          } else {
+            const milWords = belowThousandToSpanish(miles, "mil", true);
+            parts.push(`${milWords} mil`);
+          }
+        }
+
+        if (rest > 0) {
+          parts.push(belowThousandToSpanish(rest, gender, false));
+        }
+
+        return parts.join(" ");
+      }
+
+      function stripAccents(str) {
+        return str
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      /**
+       * Bewertet eine schriftliche Antwort (Ziffer -> spanisches Zahlwort).
+       * Gibt { status: 'ok' | 'warn' | 'bad', message: string } zurück.
+       */
+      function evaluateWrittenNumber(userRaw, targetNum, accentTolerant = true) {
+        const expected = numberToSpanish(targetNum, { gender: "standalone" });
+        const cleaned = userRaw.trim().replace(/\s+/g, " ");
+
+        if (!cleaned) {
+          return {
+            status: "bad",
+            message: `Keine Eingabe. Richtige Form: „${expected}“.`
+          };
+        }
+
+        const normUser = stripAccents(cleaned);
+        const normExpected = stripAccents(expected);
+
+        // Exakte Übereinstimmung (inkl. Akzenten)
+        if (cleaned.toLowerCase() === expected.toLowerCase()) {
+          return {
+            status: "ok",
+            message: `Richtig: „${expected}“.`
+          };
+        }
+
+        // Akzent-Unterschiede je nach Toggle bewerten
+        if (normUser === normExpected) {
+          if (accentTolerant) {
+            return {
+              status: "ok",
+              message: `Richtig (Akzent-Hinweis): Kanonische Schreibung ist „${expected}“.`
+            };
+          }
+          return {
+            status: "warn",
+            message: `Fast richtig, aber Akzent fehlt/falsch: Erwartet wird „${expected}“.`
+          };
+        }
+
+        // Typische Stolpersteine erkennen und erklären ('warn')
+        const pitfalls = [];
+        if (targetNum === 21 && /\bveintiun\b/.test(normUser)) {
+          pitfalls.push("Isoliert steht „veintiuno“ (nicht „veintiún“).");
+        }
+        if (targetNum % 100 === 0 && targetNum > 100 && targetNum < 1000 && /\bciento\b/.test(normUser)) {
+          pitfalls.push("Volle Hunderter über 100 enden auf -cientos/-cientas (z. B. „doscientos“).");
+        }
+        if (targetNum > 100 && targetNum % 100 !== 0 && targetNum < 200 && /\bcien\b/.test(normUser)) {
+          pitfalls.push("Vor Zehnern/Einern steht „ciento“ (z. B. „ciento ...“).");
+        }
+        if (/\bun mil\b/.test(normUser)) {
+          pitfalls.push("Vor „mil“ steht kein „un“ (1.000 = „mil“).");
+        }
+        if (/\bdos miles\b/.test(normUser) || /\btres miles\b/.test(normUser)) {
+          pitfalls.push("„mil“ ist im Spanischen unveränderlich (nicht „miles“).");
+        }
+
+        if (pitfalls.length > 0) {
+          return {
+            status: "warn",
+            message: `Fast / Regelhinweis: ${pitfalls.join(" ")} Erwartet: „${expected}“.`
+          };
+        }
+
+        return {
+          status: "bad",
+          message: `Nicht ganz. Richtige Form: „${expected}“.`
+        };
+      }
+
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function pickRandom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function generateIsolatedNumber(rangeKey) {
+        if (rangeKey === "mix") {
+          const tiers = ["0-100", "100-2000", "grandes"];
+          return generateIsolatedNumber(pickRandom(tiers));
+        }
+        if (rangeKey === "0-100") {
+          const pool = [16, 21, 22, 23, 26, 29, 31, 47, 68, 71, 84, 96, 100];
+          return Math.random() < 0.65 ? pickRandom(pool) : randInt(0, 100);
+        }
+        if (rangeKey === "100-2000") {
+          const pool = [100, 101, 121, 200, 365, 500, 700, 900, 1000, 1492, 1519, 1520, 1521, 1532];
+          return Math.random() < 0.7 ? pickRandom(pool) : randInt(101, 2000);
+        }
+        // grandes
+        const pool = [
+          1000, 2500, 12500, 45000, 100000, 250000, 500000,
+          1000000, 2000000, 5000000, 15000000
+        ];
+        return Math.random() < 0.7 ? pickRandom(pool) : randInt(10000, 9999999);
+      }
+
+      /* =====================================================================
+         2. GROSSER SATZPOOL: CULTURAS PRECOLOMBINAS (MÜNDLICH, OHNE KLAUSURSTOFF)
+         ===================================================================== */
+
+      const STORAGE_KEY_POOL = "ef_spanisch_precolombinas_oral_pool_v1";
+
+      const DEFAULT_PRECOLUMBIAN_SENTENCES = [
+        {
+          id: "azt-1519",
+          before: "En el año ",
+          number: 1519,
+          after: ", Hernán Cortés llegó a las costas de México.",
+          gender: "masc",
+          topic: "Azteken / Conquista",
+          varType: "year_conquista"
+        },
+        {
+          id: "ten-1521",
+          before: "La caída de Tenochtitlán ocurrió en ",
+          number: 1521,
+          after: " tras un largo asedio.",
+          gender: "masc",
+          topic: "Tenochtitlán",
+          varType: "year_conquista"
+        },
+        {
+          id: "col-1492",
+          before: "Cristóbal Colón llegó al Caribe en ",
+          number: 1492,
+          after: ", abriendo el contacto entre Europa y América.",
+          gender: "masc",
+          topic: "1492",
+          varType: "year_early"
+        },
+        {
+          id: "azt-400",
+          before: "El texto sobre Cortés menciona un ejército de unos ",
+          number: 400,
+          after: " hombres.",
+          gender: "masc",
+          topic: "Cortés",
+          varType: "hundreds"
+        },
+        {
+          id: "cab-15",
+          before: "En la expedición inicial participaron ",
+          number: 15,
+          after: " caballos y varios intérpretes.",
+          gender: "masc",
+          topic: "Conquista",
+          varType: "small_tens"
+        },
+        {
+          id: "cab-21",
+          before: "En los relatos históricos aparecen ",
+          number: 21,
+          after: " barcos en la flota de exploración.",
+          gender: "masc",
+          topic: "Conquista",
+          varType: "veinti"
+        },
+        {
+          id: "pir-365",
+          before: "El calendario solar de los mayas tenía ",
+          number: 365,
+          after: " días divididos en varios meses.",
+          gender: "masc",
+          topic: "Calendario maya",
+          varType: "hundreds_exact"
+        },
+        {
+          id: "cal-260",
+          before: "Los mayas utilizaban también un calendario ritual sagrado de ",
+          number: 260,
+          after: " días.",
+          gender: "masc",
+          topic: "Calendario maya",
+          varType: "hundreds"
+        },
+        {
+          id: "inc-1532",
+          before: "Francisco Pizarro capturó al emperador inca Atahualpa en ",
+          number: 1532,
+          after: " en Cajamarca.",
+          gender: "masc",
+          topic: "Inka",
+          varType: "year_conquista"
+        },
+        {
+          id: "ten-250k",
+          before: "En su época de esplendor, Tenochtitlán reunía alrededor de ",
+          number: 250000,
+          after: " habitantes en el valle de México.",
+          gender: "masc",
+          topic: "Tenochtitlán",
+          varType: "thousands_large"
+        },
+        {
+          id: "imp-15m",
+          before: "En el imperio azteca vivían aproximadamente ",
+          number: 15000000,
+          after: " personas antes de la llegada española.",
+          gender: "fem",
+          withDeAfterMillon: true,
+          topic: "Población azteca",
+          varType: "millions"
+        },
+        {
+          id: "noc-1520",
+          before: "La llamada Noche Triste tuvo lugar en junio de ",
+          number: 1520,
+          after: " en Tenochtitlán.",
+          gender: "masc",
+          topic: "Noche Triste",
+          varType: "year_conquista"
+        },
+        {
+          id: "maya-900",
+          before: "Muchas ciudades mayas del periodo clásico florecieron hasta cerca del año ",
+          number: 900,
+          after: ".",
+          gender: "masc",
+          topic: "Maya",
+          varType: "hundreds_round"
+        },
+        {
+          id: "inca-4000",
+          before: "El imperio inca conectaba regiones de montaña a más de ",
+          number: 4000,
+          after: " metros de altitud en los Andes.",
+          gender: "masc",
+          topic: "Inka",
+          varType: "thousands_altitude"
+        },
+        {
+          id: "inca-30000",
+          before: "La red de caminos del Qhapaq Ñan medía unos ",
+          number: 30000,
+          after: " kilómetros a lo largo de Sudamérica.",
+          gender: "masc",
+          topic: "Caminos incas",
+          varType: "thousands_roads"
+        },
+        {
+          id: "quetz-52",
+          before: "Según la profecía de Quetzalcóatl, el ciclo sagrado se repetía cada ",
+          number: 52,
+          after: " años.",
+          gender: "masc",
+          topic: "Quetzalcóatl",
+          varType: "tens"
+        },
+        {
+          id: "moct-1502",
+          before: "Moctezuma II comenzó su reinado como emperador azteca en ",
+          number: 1502,
+          after: ".",
+          gender: "masc",
+          topic: "Moctezuma",
+          varType: "year_conquista"
+        },
+        {
+          id: "ten-1325",
+          before: "Según la tradición, los mexicas fundaron Tenochtitlán en el año ",
+          number: 1325,
+          after: ".",
+          gender: "masc",
+          topic: "Fundación Tenochtitlán",
+          varType: "year_prehispanic"
+        },
+        {
+          id: "ofr-101",
+          before: "Los emisarios entregaron ",
+          number: 101,
+          after: " piezas de oro y tejidos finos como regalo diplomático.",
+          gender: "fem",
+          topic: "Tributos y regalos",
+          varType: "hundred_one"
+        },
+        {
+          id: "sac-500",
+          before: "Las crónicas mencionan ceremonias religiosas con más de ",
+          number: 500,
+          after: " participantes en el templo mayor.",
+          gender: "masc",
+          topic: "Religión azteca",
+          varType: "hundreds_round"
+        },
+        {
+          id: "ali-12000",
+          before: "Varios pueblos indígenas aportaron unos ",
+          number: 12000,
+          after: " guerreros aliados contra los aztecas.",
+          gender: "masc",
+          topic: "Alianzas indígenas",
+          varType: "thousands_warriors"
+        },
+        {
+          id: "tem-700",
+          before: "Los arqueólogos han catalogado más de ",
+          number: 700,
+          after: " esculturas de piedra en el centro ceremonial.",
+          gender: "fem",
+          topic: "Arqueología",
+          varType: "hundreds_round"
+        },
+        {
+          id: "inc-12m",
+          before: "El Tahuantinsuyo llegó a gobernar a cerca de ",
+          number: 12000000,
+          after: " habitantes en los Andes.",
+          gender: "masc",
+          withDeAfterMillon: true,
+          topic: "Población inca",
+          varType: "millions"
+        },
+        {
+          id: "cus-3400",
+          before: "La capital inca, Cusco, está situada a ",
+          number: 3400,
+          after: " metros sobre el nivel del mar.",
+          gender: "masc",
+          topic: "Cusco",
+          varType: "thousands_altitude"
+        },
+        {
+          id: "cod-28",
+          before: "Hoy en día se conservan menos de ",
+          number: 28,
+          after: " códices prehispánicos originales.",
+          gender: "masc",
+          topic: "Códices",
+          varType: "veinti"
+        },
+        {
+          id: "sit-100",
+          before: "La guerra por el control de la ciudad duró casi ",
+          number: 100,
+          after: " días.",
+          gender: "masc",
+          topic: "Asedio",
+          varType: "exact_hundred"
+        },
+        {
+          id: "tri-1428",
+          before: "La Triple Alianza entre Tenochtitlán, Texcoco y Tlacopan nació en ",
+          number: 1428,
+          after: ".",
+          gender: "masc",
+          topic: "Triple Alianza",
+          varType: "year_prehispanic"
+        },
+        {
+          id: "epi-1000000",
+          before: "Las epidemias provocaron la muerte de más de ",
+          number: 1000000,
+          after: " indígenas en pocas décadas.",
+          gender: "masc",
+          withDeAfterMillon: true,
+          topic: "Epidemias",
+          varType: "one_million"
+        }
+      ];
+
+      function generateVariedNumberForSentence(tpl) {
+        switch (tpl.varType) {
+          case "year_conquista":
+            return randInt(1515, 1545);
+          case "year_early":
+            return randInt(1492, 1518);
+          case "year_prehispanic":
+            return randInt(1250, 1485);
+          case "small_tens":
+            return pickRandom([14, 15, 16, 18, 21, 24, 27]);
+          case "veinti":
+            return randInt(21, 29);
+          case "tens":
+            return randInt(31, 98);
+          case "exact_hundred":
+            return pickRandom([90, 95, 100, 105, 120]);
+          case "hundred_one":
+            return pickRandom([100, 101, 121, 201, 501]);
+          case "hundreds":
+            return randInt(120, 890);
+          case "hundreds_round":
+            return pickRandom([200, 300, 400, 500, 600, 700, 800, 900]);
+          case "thousands_altitude":
+            return pickRandom([2800, 3200, 3400, 3850, 4100, 4500]);
+          case "thousands_roads":
+            return pickRandom([18000, 21000, 25000, 30000, 35000, 40000]);
+          case "thousands_warriors":
+            return pickRandom([5000, 8500, 12000, 15000, 21000, 30000]);
+          case "thousands_large":
+            return pickRandom([100000, 150000, 200000, 250000, 300000, 450000]);
+          case "millions":
+            return pickRandom([6000000, 8000000, 10000000, 12000000, 15000000, 20000000]);
+          case "one_million":
+            return pickRandom([1000000, 2000000, 3000000, 5000000]);
+          default:
+            // Bei selbst erstellten Sätzen: Zahl um +-15% variieren, aber realistisch halten
+            if (tpl.number >= 1400 && tpl.number <= 1600) {
+              return randInt(1490, 1550);
+            }
+            if (tpl.number >= 1000000) {
+              const m = Math.max(1, Math.round(tpl.number / 1000000));
+              return Math.max(1, m + randInt(-2, 4)) * 1000000;
+            }
+            if (tpl.number >= 1000) {
+              const k = Math.max(1, Math.round(tpl.number / 1000));
+              return Math.max(1, k + randInt(-3, 5)) * 1000;
+            }
+            return Math.max(1, tpl.number + randInt(-12, 15));
+        }
+      }
+
+      /* =====================================================================
+         3. ZUSTAND & DOM-REFERENZEN
+         ===================================================================== */
+
+      function loadSentencePool() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_POOL);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              return parsed;
+            }
+          }
+        } catch (e) {
+          // Fallback auf Standard-Pool
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_PRECOLUMBIAN_SENTENCES));
+      }
+
+      function saveSentencePool(pool) {
+        try {
+          localStorage.setItem(STORAGE_KEY_POOL, JSON.stringify(pool));
+        } catch (e) {
+          // Ignorieren, falls Storage im Inkognito-Tab voll ist
+        }
+      }
+
+      const state = {
+        writtenItems: [],
+        sentencePool: loadSentencePool(),
+        oralItems: [],
+        editingOralIndex: null,
+        focusIndex: 0,
+        studentNumber: 1
+      };
+
+      const dom = {
+        tabWritten: document.getElementById("tab-written"),
+        tabOral: document.getElementById("tab-oral"),
+        panelWritten: document.getElementById("panel-written"),
+        panelOral: document.getElementById("panel-oral"),
+
+        writtenStudentName: document.getElementById("written-student-name"),
+        writtenCount: document.getElementById("written-count"),
+        writtenRange: document.getElementById("written-range"),
+        writtenAccentTolerant: document.getElementById("written-accent-tolerant"),
+        writtenCheckAll: document.getElementById("written-check-all"),
+        writtenNewSet: document.getElementById("written-new-set"),
+        writtenList: document.getElementById("written-list"),
+        writtenSummary: document.getElementById("written-summary"),
+        writtenScoreText: document.getElementById("written-score-text"),
+        writtenScoreSub: document.getElementById("written-score-sub"),
+        writtenExportBtn: document.getElementById("written-export-btn"),
+        writtenExportAlways: document.getElementById("written-export-always"),
+        writtenSummaryNew: document.getElementById("written-summary-new"),
+        writtenCopyStatus: document.getElementById("written-copy-status"),
+        writtenFallbackBox: document.getElementById("written-fallback-box"),
+        writtenFallbackText: document.getElementById("written-fallback-text"),
+
+        studentName: document.getElementById("student-name"),
+        studentCounter: document.getElementById("student-counter"),
+        poolSizeBadge: document.getElementById("pool-size-badge"),
+        tallyOk: document.getElementById("tally-ok"),
+        tallyWarn: document.getElementById("tally-warn"),
+        tallyBad: document.getElementById("tally-bad"),
+        tallyOpen: document.getElementById("tally-open"),
+        oralNewSetBtn: document.getElementById("oral-new-set-btn"),
+        oralShuffleBtn: document.getElementById("oral-shuffle-btn"),
+        oralToggleAddBtn: document.getElementById("oral-toggle-add-btn"),
+        oralResetPoolBtn: document.getElementById("oral-reset-pool-btn"),
+        toggleDynamicNums: document.getElementById("toggle-dynamic-nums"),
+        toggleHighlight: document.getElementById("toggle-highlight"),
+        toggleFocus: document.getElementById("toggle-focus"),
+        oralCopyBtn: document.getElementById("oral-copy-btn"),
+        oralNextStudent: document.getElementById("oral-next-student"),
+        oralOverallNote: document.getElementById("oral-overall-note"),
+        addSentenceDrawer: document.getElementById("add-sentence-drawer"),
+        newSentBefore: document.getElementById("new-sent-before"),
+        newSentNumber: document.getElementById("new-sent-number"),
+        newSentAfter: document.getElementById("new-sent-after"),
+        newSentTopic: document.getElementById("new-sent-topic"),
+        newSentGender: document.getElementById("new-sent-gender"),
+        saveNewSentBtn: document.getElementById("save-new-sent-btn"),
+        cancelNewSentBtn: document.getElementById("cancel-new-sent-btn"),
+        copyStatus: document.getElementById("copy-status"),
+        oralFallbackBox: document.getElementById("oral-fallback-box"),
+        oralFallbackText: document.getElementById("oral-fallback-text"),
+        sessionLog: document.getElementById("session-log"),
+        sessionLogList: document.getElementById("session-log-list"),
+        focusNav: document.getElementById("focus-nav"),
+        focusPrev: document.getElementById("focus-prev"),
+        focusNext: document.getElementById("focus-next"),
+        focusIndicator: document.getElementById("focus-indicator"),
+        oralSentences: document.getElementById("oral-sentences")
+      };
+
+      function formatDigitDe(n) {
+        return n.toLocaleString("de-DE");
+      }
+
+      /* =====================================================================
+         4. MODUS A: SCHRIFTLICH (SCHÜLER-ANSICHT)
+         ===================================================================== */
+
+      function buildWrittenSet() {
+        const count = parseInt(dom.writtenCount.value, 10) || 8;
+        const rangeKey = dom.writtenRange.value;
+        const used = new Set();
+        const items = [];
+
+        while (items.length < count) {
+          const num = generateIsolatedNumber(rangeKey);
+          if (!used.has(num) || used.size >= 40) {
+            used.add(num);
+            items.push({
+              num,
+              input: "",
+              feedbackStatus: null,
+              feedbackMsg: ""
+            });
+          }
+        }
+
+        state.writtenItems = items;
+        dom.writtenSummary.classList.remove("show");
+        dom.writtenFallbackBox.classList.remove("show");
+        dom.writtenCopyStatus.textContent = "";
+        renderWrittenList();
+      }
+
+      function evaluateSingleWritten(index) {
+        const item = state.writtenItems[index];
+        if (!item) return;
+        const tolerant = dom.writtenAccentTolerant.checked;
+        const res = evaluateWrittenNumber(item.input, item.num, tolerant);
+        item.feedbackStatus = res.status;
+        item.feedbackMsg = res.message;
+        updateWrittenItemUI(index);
+      }
+
+      function revealSingleWritten(index) {
+        const item = state.writtenItems[index];
+        if (!item) return;
+        const expected = numberToSpanish(item.num, { gender: "standalone" });
+        item.feedbackStatus = "warn";
+        item.feedbackMsg = `Lösung: „${expected}“.`;
+        updateWrittenItemUI(index);
+      }
+
+      function updateWrittenItemUI(index) {
+        const item = state.writtenItems[index];
+        const fbEl = document.getElementById(`w-fb-${index}`);
+        if (!fbEl || !item) return;
+        fbEl.className = "feedback-line";
+        if (item.feedbackStatus) {
+          fbEl.classList.add("show", item.feedbackStatus);
+          fbEl.textContent = item.feedbackMsg;
+        } else {
+          fbEl.textContent = "";
+        }
+      }
+
+      function checkAllWritten() {
+        let okCount = 0;
+        let warnCount = 0;
+        const tolerant = dom.writtenAccentTolerant.checked;
+
+        state.writtenItems.forEach((item, idx) => {
+          const res = evaluateWrittenNumber(item.input, item.num, tolerant);
+          item.feedbackStatus = res.status;
+          item.feedbackMsg = res.message;
+          updateWrittenItemUI(idx);
+          if (res.status === "ok") okCount += 1;
+          else if (res.status === "warn") warnCount += 1;
+        });
+
+        const total = state.writtenItems.length;
+        dom.writtenScoreText.textContent = `Auswertung: ${okCount} / ${total} richtig`;
+        dom.writtenScoreSub.textContent = warnCount > 0
+          ? `${warnCount} Aufgabe(n) mit Regel- oder Akzenthinweis.`
+          : "Alle Aufgaben überprüft – kopiere jetzt dein Ergebnis für die Lehrkraft.";
+        dom.writtenSummary.classList.add("show");
+      }
+
+      function buildWrittenExportText() {
+        const student = dom.writtenStudentName.value.trim() || "Ohne Namen";
+        const now = new Date();
+        const timestamp = now.toLocaleDateString("de-DE") + " " + now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+        const tolerant = dom.writtenAccentTolerant.checked;
+
+        let okCount = 0;
+        const lines = state.writtenItems.map((item, idx) => {
+          const res = evaluateWrittenNumber(item.input, item.num, tolerant);
+          if (res.status === "ok") okCount += 1;
+          const expected = numberToSpanish(item.num, { gender: "standalone" });
+          const userText = item.input.trim() || "(leer)";
+          const tag = res.status === "ok" ? "RICHTIG" : res.status === "warn" ? "HINWEIS" : "FALSCH";
+          return `${idx + 1}. [${tag}] ${formatDigitDe(item.num)} -> Eingabe: "${userText}" (Lösung: "${expected}")`;
+        });
+
+        return [
+          `Números en español (Schriftlich) | Schüler/in: ${student} | Datum: ${timestamp}`,
+          `Punktzahl: ${okCount} / ${state.writtenItems.length} richtig`,
+          ...lines
+        ].join("\n");
+      }
+
+      function exportWrittenResults() {
+        const text = buildWrittenExportText();
+        dom.writtenFallbackText.value = text;
+        dom.writtenFallbackBox.classList.add("show");
+        copyWithFeedback(text, dom.writtenCopyStatus, dom.writtenFallbackText);
+      }
+
+      function renderWrittenList() {
+        dom.writtenList.innerHTML = "";
+        state.writtenItems.forEach((item, idx) => {
+          const row = document.createElement("div");
+          row.className = "written-item";
+
+          const numBadge = document.createElement("div");
+          numBadge.className = "item-num";
+          numBadge.textContent = String(idx + 1);
+
+          const digitBox = document.createElement("div");
+          digitBox.className = "digit-box";
+          digitBox.textContent = formatDigitDe(item.num);
+
+          const inputWrap = document.createElement("div");
+          inputWrap.className = "written-input-wrap";
+
+          const input = document.createElement("input");
+          input.type = "text";
+          input.className = "written-input";
+          input.placeholder = "Zahl auf Spanisch ausschreiben...";
+          input.value = item.input;
+          input.setAttribute("aria-label", `Aufgabe ${idx + 1}: Zahl ${formatDigitDe(item.num)} auf Spanisch`);
+          input.autocomplete = "off";
+          input.spellcheck = false;
+
+          input.addEventListener("input", (e) => {
+            item.input = e.target.value;
+          });
+
+          input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              evaluateSingleWritten(idx);
+            }
+          });
+
+          const fb = document.createElement("div");
+          fb.id = `w-fb-${idx}`;
+          fb.className = "feedback-line";
+          fb.setAttribute("aria-live", "polite");
+
+          inputWrap.appendChild(input);
+          inputWrap.appendChild(fb);
+
+          const actions = document.createElement("div");
+          actions.className = "item-actions";
+
+          const checkBtn = document.createElement("button");
+          checkBtn.type = "button";
+          checkBtn.className = "btn btn-sm";
+          checkBtn.textContent = "Prüfen";
+          checkBtn.addEventListener("click", () => evaluateSingleWritten(idx));
+
+          const solBtn = document.createElement("button");
+          solBtn.type = "button";
+          solBtn.className = "btn btn-sm";
+          solBtn.textContent = "Lösung";
+          solBtn.addEventListener("click", () => revealSingleWritten(idx));
+
+          actions.appendChild(checkBtn);
+          actions.appendChild(solBtn);
+
+          row.appendChild(numBadge);
+          row.appendChild(digitBox);
+          row.appendChild(inputWrap);
+          row.appendChild(actions);
+
+          dom.writtenList.appendChild(row);
+          updateWrittenItemUI(idx);
+        });
+      }
+
+      /* =====================================================================
+         5. MODUS B: MÜNDLICH (LEHRKRAFT-ANSICHT – 10 SÄTZE CULTURAS PRECOLOMBINAS)
+         ===================================================================== */
+
+      function createOralItemFromTemplate(tpl, displayIndex) {
+        const vary = dom.toggleDynamicNums && dom.toggleDynamicNums.checked;
+        const chosenNumber = vary ? generateVariedNumberForSentence(tpl) : tpl.number;
+        const expectedReading = numberToSpanish(chosenNumber, {
+          gender: tpl.gender || "masc",
+          withDeAfterMillon: Boolean(tpl.withDeAfterMillon)
+        });
+        return {
+          index: displayIndex,
+          poolId: tpl.id,
+          before: tpl.before,
+          number: chosenNumber,
+          after: tpl.after,
+          gender: tpl.gender || "masc",
+          withDeAfterMillon: Boolean(tpl.withDeAfterMillon),
+          topic: tpl.topic || "Culturas precolombinas",
+          expectedReading,
+          rating: null, // 'ok' | 'warn' | 'bad' | null
+          note: ""
+        };
+      }
+
+      function updatePoolBadge() {
+        if (dom.poolSizeBadge) {
+          dom.poolSizeBadge.textContent = `Pool: ${state.sentencePool.length} Sätze`;
+        }
+      }
+
+      function buildOralSet() {
+        updatePoolBadge();
+        const shuffled = shuffleArray(state.sentencePool).slice(0, 10);
+        state.oralItems = shuffled.map((tpl, idx) => createOralItemFromTemplate(tpl, idx + 1));
+        state.editingOralIndex = null;
+        state.focusIndex = 0;
+        dom.copyStatus.textContent = "";
+        dom.oralFallbackBox.classList.remove("show");
+        renderOralSentences();
+        updateOralTallies();
+      }
+
+      function shuffleCurrentOralOrder() {
+        state.oralItems = shuffleArray(state.oralItems).map((item, idx) => {
+          item.index = idx + 1;
+          return item;
+        });
+        state.editingOralIndex = null;
+        state.focusIndex = 0;
+        renderOralSentences();
+      }
+
+      function swapSingleOralSentence(itemIdx) {
+        const usedIds = new Set(state.oralItems.map((it) => it.poolId));
+        const unusedTemplates = state.sentencePool.filter((tpl) => !usedIds.has(tpl.id));
+        const candidates = unusedTemplates.length > 0 ? unusedTemplates : state.sentencePool;
+        if (candidates.length === 0) return;
+
+        const chosenTpl = pickRandom(candidates);
+        const replacement = createOralItemFromTemplate(chosenTpl, itemIdx + 1);
+        state.oralItems[itemIdx] = replacement;
+        if (state.editingOralIndex === itemIdx) {
+          state.editingOralIndex = null;
+        }
+        renderOralSentences();
+        updateOralTallies();
+      }
+
+      function updateOralTallies() {
+        let ok = 0;
+        let warn = 0;
+        let bad = 0;
+        let open = 0;
+
+        state.oralItems.forEach((item) => {
+          if (item.rating === "ok") ok += 1;
+          else if (item.rating === "warn") warn += 1;
+          else if (item.rating === "bad") bad += 1;
+          else open += 1;
+        });
+
+        dom.tallyOk.textContent = `Sicher / Gut: ${ok}`;
+        dom.tallyWarn.textContent = `Teilweise / Unsicher: ${warn}`;
+        dom.tallyBad.textContent = `Falsch: ${bad}`;
+        dom.tallyOpen.textContent = `Offen: ${open}`;
+      }
+
+      function applyOralCardRatingStyle(cardEl, rating) {
+        cardEl.classList.remove("rated-ok", "rated-warn", "rated-bad");
+        if (rating === "ok") cardEl.classList.add("rated-ok");
+        else if (rating === "warn") cardEl.classList.add("rated-warn");
+        else if (rating === "bad") cardEl.classList.add("rated-bad");
+      }
+
+      function renderOralSentences() {
+        const focusActive = dom.toggleFocus.checked;
+        document.body.classList.toggle("focus-mode", focusActive);
+        dom.focusNav.classList.toggle("show", focusActive);
+        dom.focusIndicator.textContent = `Satz ${state.focusIndex + 1} von ${state.oralItems.length}`;
+
+        dom.oralSentences.innerHTML = "";
+        state.oralItems.forEach((item, idx) => {
+          const card = document.createElement("div");
+          card.className = "oral-card";
+          applyOralCardRatingStyle(card, item.rating);
+
+          if (focusActive && idx !== state.focusIndex) {
+            card.classList.add("focus-hidden");
+          }
+
+          const numBadge = document.createElement("div");
+          numBadge.className = "item-num";
+          numBadge.textContent = String(item.index);
+
+          const textCol = document.createElement("div");
+
+          const sentenceP = document.createElement("div");
+          sentenceP.className = "es-sentence";
+
+          const spanTarget = document.createElement("span");
+          spanTarget.className = "target-highlight";
+          spanTarget.textContent = formatDigitDe(item.number);
+
+          sentenceP.append(
+            document.createTextNode(item.before),
+            spanTarget,
+            document.createTextNode(item.after)
+          );
+
+          const metaDiv = document.createElement("div");
+          metaDiv.className = "oral-meta";
+
+          const topicSpan = document.createElement("span");
+          topicSpan.textContent = `Kontext: ${item.topic}`;
+
+          const readingSpan = document.createElement("span");
+          readingSpan.className = "oral-reading-hint";
+          readingSpan.innerHTML = `Musterlösung: <strong>${item.expectedReading}</strong>`;
+
+          metaDiv.append(topicSpan, readingSpan);
+          textCol.append(sentenceP, metaDiv);
+
+          // Einzel-Aktionen: Satz tauschen & Satz bearbeiten
+          const toolsRow = document.createElement("div");
+          toolsRow.className = "card-tools-row";
+
+          const swapBtn = document.createElement("button");
+          swapBtn.type = "button";
+          swapBtn.className = "btn btn-sm";
+          swapBtn.textContent = "↻ Satz tauschen";
+          swapBtn.title = "Diesen Satz gegen einen anderen Satz aus dem Pool tauschen";
+          swapBtn.addEventListener("click", () => swapSingleOralSentence(idx));
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn btn-sm";
+          editBtn.textContent = state.editingOralIndex === idx ? "✕ Bearbeiten schließen" : "✎ Bearbeiten";
+          editBtn.addEventListener("click", () => {
+            state.editingOralIndex = state.editingOralIndex === idx ? null : idx;
+            renderOralSentences();
+          });
+
+          toolsRow.append(swapBtn, editBtn);
+          textCol.appendChild(toolsRow);
+
+          // Inline-Editor für diesen Satz
+          if (state.editingOralIndex === idx) {
+            const editBox = document.createElement("div");
+            editBox.className = "edit-inline-box";
+
+            const grid = document.createElement("div");
+            grid.className = "edit-grid";
+
+            const inBefore = document.createElement("input");
+            inBefore.type = "text";
+            inBefore.value = item.before;
+            inBefore.placeholder = "Satzteil vor der Zahl";
+
+            const inNum = document.createElement("input");
+            inNum.type = "number";
+            inNum.min = "0";
+            inNum.value = String(item.number);
+
+            const inAfter = document.createElement("input");
+            inAfter.type = "text";
+            inAfter.value = item.after;
+            inAfter.placeholder = "Satzteil nach der Zahl";
+
+            grid.append(inBefore, inNum, inAfter);
+
+            const saveRow = document.createElement("div");
+            saveRow.className = "control-group";
+
+            const genderSel = document.createElement("select");
+            [
+              { v: "masc", l: "Maskulin / Jahr (un / veintiún)" },
+              { v: "fem", l: "Feminin (una / veintiuna)" },
+              { v: "standalone", l: "Neutral (uno / veintiuno)" }
+            ].forEach((opt) => {
+              const o = document.createElement("option");
+              o.value = opt.v;
+              o.textContent = opt.l;
+              if (item.gender === opt.v) o.selected = true;
+              genderSel.appendChild(o);
+            });
+
+            const saveEditBtn = document.createElement("button");
+            saveEditBtn.type = "button";
+            saveEditBtn.className = "btn btn-primary btn-sm";
+            saveEditBtn.textContent = "Änderung speichern";
+            saveEditBtn.addEventListener("click", () => {
+              const parsedNum = parseInt(inNum.value, 10);
+              if (Number.isNaN(parsedNum) || parsedNum < 0) return;
+
+              item.before = inBefore.value;
+              item.number = parsedNum;
+              item.after = inAfter.value;
+              item.gender = genderSel.value;
+              item.expectedReading = numberToSpanish(parsedNum, {
+                gender: item.gender,
+                withDeAfterMillon: item.withDeAfterMillon
+              });
+
+              // Auch im gespeicherten Pool aktualisieren
+              const poolEntry = state.sentencePool.find((p) => p.id === item.poolId);
+              if (poolEntry) {
+                poolEntry.before = item.before;
+                poolEntry.number = item.number;
+                poolEntry.after = item.after;
+                poolEntry.gender = item.gender;
+                saveSentencePool(state.sentencePool);
+              }
+
+              state.editingOralIndex = null;
+              renderOralSentences();
+            });
+
+            saveRow.append(genderSel, saveEditBtn);
+            editBox.append(grid, saveRow);
+            textCol.appendChild(editBox);
+          }
+
+          const ratingCol = document.createElement("div");
+          ratingCol.className = "oral-rating-col";
+
+          const rateGroup = document.createElement("div");
+          rateGroup.className = "rate-group";
+
+          const rateDefs = [
+            { key: "ok", label: "Sicher / Gut" },
+            { key: "warn", label: "Teilweise / Unsicher" },
+            { key: "bad", label: "Falsch" }
+          ];
+
+          const btnRefs = {};
+          rateDefs.forEach((rd) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "rate-btn";
+            btn.dataset.rate = rd.key;
+            btn.textContent = rd.label;
+            if (item.rating === rd.key) btn.classList.add("active");
+
+            btn.addEventListener("click", () => {
+              item.rating = item.rating === rd.key ? null : rd.key;
+              Object.keys(btnRefs).forEach((k) => {
+                btnRefs[k].classList.toggle("active", item.rating === k);
+              });
+              applyOralCardRatingStyle(card, item.rating);
+              updateOralTallies();
+            });
+
+            btnRefs[rd.key] = btn;
+            rateGroup.appendChild(btn);
+          });
+
+          const noteInput = document.createElement("input");
+          noteInput.type = "text";
+          noteInput.className = "note-input";
+          noteInput.placeholder = "Notiz zum Satz (z. B. cien/ciento)...";
+          noteInput.value = item.note;
+          noteInput.setAttribute("aria-label", `Notiz zu Satz ${item.index}`);
+          noteInput.addEventListener("input", (e) => {
+            item.note = e.target.value;
+          });
+
+          ratingCol.append(rateGroup, noteInput);
+          card.append(numBadge, textCol, ratingCol);
+          dom.oralSentences.appendChild(card);
+        });
+      }
+
+      function buildOralSummaryText() {
+        const label = dom.studentName.value.trim() || `Schüler/in ${state.studentNumber}`;
+        const overall = dom.oralOverallNote.value.trim();
+        let ok = 0;
+        let warn = 0;
+        let bad = 0;
+        let open = 0;
+
+        const detailLines = state.oralItems.map((it) => {
+          if (it.rating === "ok") ok += 1;
+          else if (it.rating === "warn") warn += 1;
+          else if (it.rating === "bad") bad += 1;
+          else open += 1;
+
+          const sym = it.rating === "ok" ? "Sicher / Gut"
+            : it.rating === "warn" ? "Teilweise / Unsicher"
+            : it.rating === "bad" ? "Falsch"
+            : "Offen";
+          const notePart = it.note.trim() ? ` – Notiz: ${it.note.trim()}` : "";
+          return `  ${it.index}. [${sym}] ${formatDigitDe(it.number)} (${it.expectedReading})${notePart}`;
+        });
+
+        const headerLines = [
+          `Mündlicher Check – Números (Culturas precolombinas): ${label}`,
+          `Ergebnis: ${ok} Sicher/Gut | ${warn} Teilweise/Unsicher | ${bad} Falsch | ${open} Offen`
+        ];
+        if (overall) {
+          headerLines.push(`Gesamteindruck: ${overall}`);
+        }
+        return [...headerLines, ...detailLines].join("\n");
+      }
+
+      function copyWithFeedback(text, statusEl, fallbackTextarea) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(
+            () => {
+              statusEl.textContent = "Kopiert!";
+            },
+            () => fallbackCopy(text, statusEl, fallbackTextarea)
+          );
+        } else {
+          fallbackCopy(text, statusEl, fallbackTextarea);
+        }
+      }
+
+      function fallbackCopy(text, statusEl, fallbackTextarea) {
+        if (fallbackTextarea) {
+          fallbackTextarea.focus();
+          fallbackTextarea.select();
+          try {
+            const ok = document.execCommand("copy");
+            statusEl.textContent = ok ? "Kopiert!" : "Bitte Text unten manuell kopieren.";
+            return;
+          } catch (e) {
+            statusEl.textContent = "Bitte Text unten manuell kopieren.";
+            return;
+          }
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          statusEl.textContent = "Kopiert!";
+        } catch (err) {
+          statusEl.textContent = "Kopieren nicht möglich – bitte manuell markieren.";
+        }
+        document.body.removeChild(ta);
+      }
+
+      function startNextStudent() {
+        const currentLabel = dom.studentName.value.trim() || `Schüler/in ${state.studentNumber}`;
+        const overall = dom.oralOverallNote.value.trim();
+        const hasAnyRating = state.oralItems.some((x) => x.rating !== null || x.note.trim() !== "") || overall !== "";
+
+        if (hasAnyRating) {
+          let ok = 0;
+          let warn = 0;
+          let bad = 0;
+          state.oralItems.forEach((x) => {
+            if (x.rating === "ok") ok += 1;
+            else if (x.rating === "warn") warn += 1;
+            else if (x.rating === "bad") bad += 1;
+          });
+
+          const li = document.createElement("li");
+          const overallPart = overall ? ` (${overall})` : "";
+          li.textContent = `${currentLabel}: ${ok} Gut, ${warn} Unsicher, ${bad} Falsch${overallPart}`;
+          dom.sessionLogList.appendChild(li);
+          dom.sessionLog.classList.add("show");
+        }
+
+        state.studentNumber += 1;
+        dom.studentCounter.textContent = `Check #${state.studentNumber}`;
+        dom.studentName.value = "";
+        dom.oralOverallNote.value = "";
+        buildOralSet();
+      }
+
+      /* =====================================================================
+         6. TAB-WECHSEL & EVENT-BINDINGS
+         ===================================================================== */
+
+      function switchTab(mode) {
+        const isWritten = mode === "written";
+        dom.tabWritten.classList.toggle("active", isWritten);
+        dom.tabWritten.setAttribute("aria-selected", String(isWritten));
+        dom.panelWritten.classList.toggle("active", isWritten);
+
+        dom.tabOral.classList.toggle("active", !isWritten);
+        dom.tabOral.setAttribute("aria-selected", String(!isWritten));
+        dom.panelOral.classList.toggle("active", !isWritten);
+      }
+
+      dom.tabWritten.addEventListener("click", () => switchTab("written"));
+      dom.tabOral.addEventListener("click", () => switchTab("oral"));
+
+      dom.writtenCount.addEventListener("change", buildWrittenSet);
+      dom.writtenRange.addEventListener("change", buildWrittenSet);
+      dom.writtenAccentTolerant.addEventListener("change", () => {
+        if (dom.writtenSummary.classList.contains("show")) {
+          checkAllWritten();
+        }
+      });
+      dom.writtenNewSet.addEventListener("click", buildWrittenSet);
+      dom.writtenSummaryNew.addEventListener("click", buildWrittenSet);
+      dom.writtenCheckAll.addEventListener("click", checkAllWritten);
+      dom.writtenExportBtn.addEventListener("click", exportWrittenResults);
+      dom.writtenExportAlways.addEventListener("click", exportWrittenResults);
+
+      // Standardmäßig Musterlösung ausgeblendet halten, damit SuS im Fokusmodus nicht ablesen
+      document.body.classList.add("hide-targets");
+
+      dom.toggleHighlight.addEventListener("change", (e) => {
+        document.body.classList.toggle("hide-targets", !e.target.checked);
+      });
+
+      dom.toggleDynamicNums.addEventListener("change", () => {
+        // Zahlenwerte im aktuellen 10er-Set direkt aktualisieren
+        state.oralItems = state.oralItems.map((item, idx) => {
+          const tpl = state.sentencePool.find((p) => p.id === item.poolId) || item;
+          const updated = createOralItemFromTemplate(tpl, idx + 1);
+          updated.rating = item.rating;
+          updated.note = item.note;
+          return updated;
+        });
+        renderOralSentences();
+      });
+
+      dom.oralNewSetBtn.addEventListener("click", buildOralSet);
+      dom.oralShuffleBtn.addEventListener("click", shuffleCurrentOralOrder);
+
+      dom.oralToggleAddBtn.addEventListener("click", () => {
+        dom.addSentenceDrawer.classList.toggle("show");
+      });
+
+      dom.cancelNewSentBtn.addEventListener("click", () => {
+        dom.addSentenceDrawer.classList.remove("show");
+      });
+
+      dom.saveNewSentBtn.addEventListener("click", () => {
+        const before = dom.newSentBefore.value;
+        const num = parseInt(dom.newSentNumber.value, 10);
+        const after = dom.newSentAfter.value;
+        if ((!before.trim() && !after.trim()) || Number.isNaN(num) || num < 0) {
+          dom.copyStatus.textContent = "Bitte mindestens einen Satzteil und eine gültige Zahl angeben.";
+          return;
+        }
+
+        const newTpl = {
+          id: "custom-" + Date.now(),
+          before: before || "",
+          number: num,
+          after: after || "",
+          gender: dom.newSentGender.value,
+          withDeAfterMillon: num >= 1000000 && num % 1000000 === 0,
+          topic: dom.newSentTopic.value.trim() || "Eigener Satz",
+          varType: "custom"
+        };
+
+        state.sentencePool.unshift(newTpl);
+        saveSentencePool(state.sentencePool);
+        updatePoolBadge();
+
+        // Direkt an Position 1 ins laufende 10er-Set übernehmen
+        const inserted = createOralItemFromTemplate(newTpl, 1);
+        inserted.number = num;
+        inserted.expectedReading = numberToSpanish(num, {
+          gender: newTpl.gender,
+          withDeAfterMillon: newTpl.withDeAfterMillon
+        });
+        state.oralItems.unshift(inserted);
+        state.oralItems = state.oralItems.slice(0, 10).map((it, i) => {
+          it.index = i + 1;
+          return it;
+        });
+
+        dom.newSentBefore.value = "";
+        dom.newSentNumber.value = "";
+        dom.newSentAfter.value = "";
+        dom.newSentTopic.value = "";
+        dom.addSentenceDrawer.classList.remove("show");
+        dom.copyStatus.textContent = "Neuer Satz gespeichert und an Position 1 übernommen.";
+        renderOralSentences();
+        updateOralTallies();
+      });
+
+      dom.oralResetPoolBtn.addEventListener("click", () => {
+        state.sentencePool = JSON.parse(JSON.stringify(DEFAULT_PRECOLUMBIAN_SENTENCES));
+        saveSentencePool(state.sentencePool);
+        buildOralSet();
+        dom.copyStatus.textContent = "Standard-Satzpool (28 Sätze) wiederhergestellt.";
+      });
+
+      dom.toggleFocus.addEventListener("change", () => {
+        state.focusIndex = 0;
+        renderOralSentences();
+      });
+
+      dom.focusPrev.addEventListener("click", () => {
+        if (state.focusIndex > 0) {
+          state.focusIndex -= 1;
+          renderOralSentences();
+        }
+      });
+
+      dom.focusNext.addEventListener("click", () => {
+        if (state.focusIndex < state.oralItems.length - 1) {
+          state.focusIndex += 1;
+          renderOralSentences();
+        }
+      });
+
+      dom.oralCopyBtn.addEventListener("click", () => {
+        const text = buildOralSummaryText();
+        dom.oralFallbackText.value = text;
+        dom.oralFallbackBox.classList.add("show");
+        copyWithFeedback(text, dom.copyStatus, dom.oralFallbackText);
+      });
+
+      dom.oralNextStudent.addEventListener("click", startNextStudent);
+
+      // Startwerte aufbauen
+      buildWrittenSet();
+      buildOralSet();
+    })();
+  </script>
+</body>
+</html>
